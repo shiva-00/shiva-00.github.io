@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Poojari Shiva — Data Analyst Portfolio</title>
+<title>Poojari Shiva — SQL & Snowflake Data Analyst Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -23,7 +23,7 @@
   .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
   .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1.05; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards; }
   .hero h1 em { font-style: italic; color: var(--accent); }
-  .hero-sub { font-size: 1.1rem; color: var(--ink-2); max-width: 520px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
+  .hero-sub { font-size: 1.1rem; color: var(--ink-2); max-width: 580px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
   .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.6s ease 0.4s forwards; }
   .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 3px; color: var(--ink-2); background: var(--paper-2); }
   .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.6s ease 0.5s forwards; }
@@ -45,21 +45,26 @@
   .card-header { padding: 2rem 2rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
   .card-header-left { flex: 1; }
   .card-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); margin-bottom: 6px; }
-  .card-title { font-family: 'DM Serif Display', serif; font-size: 1.4rem; margin-bottom: 8px; }
+  .card-title { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 8px; }
   .tool-badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; }
-  .badge-pbi { background: #fff3e0; color: #e65100; border: 1px solid #ffccbc; }
+  .badge-snowflake { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
   .badge-py { background: #e8f5e9; color: #1b5e20; border: 1px solid #c8e6c9; }
-  .badge-sql { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; }
   .featured-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 4px 10px; background: var(--accent); color: white; border-radius: 3px; white-space: nowrap; }
   .card-body { padding: 1.5rem 2rem; }
   .card-desc { font-size: 14px; color: var(--ink-2); line-height: 1.7; margin-bottom: 1.25rem; }
   .card-kpis { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.25rem; }
   .kpi-pill { font-size: 12px; padding: 4px 10px; background: var(--paper-2); border-radius: 3px; color: var(--ink-2); }
   .kpi-pill strong { color: var(--ink); }
-  .card-insights { background: var(--paper); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; margin-bottom: 1.25rem; border-radius: 0 4px 4px 0; }
-  .card-insights p { font-size: 13px; color: var(--ink-2); margin-bottom: 4px; }
+  .card-insights { background: var(--paper); border-left: 3px solid var(--accent); padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; border-radius: 0 4px 4px 0; }
+  .card-insights p { font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
   .card-insights p:last-child { margin-bottom: 0; }
   .card-insights strong { color: var(--ink); }
+  .sql-showcase { margin-bottom: 1.25rem; border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; background: #faf9f6; }
+  .sql-showcase-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+  .sql-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .sql-list li { font-size: 13px; color: var(--ink-2); padding-left: 1rem; position: relative; }
+  .sql-list li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+  .sql-list code { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 3px; color: var(--ink); }
   .card-footer { padding: 1rem 2rem; border-top: 1px solid var(--border); display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
   .card-link { font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 4px; }
   .card-link:hover { text-decoration: underline; }
@@ -99,7 +104,7 @@
 <nav>
   <div class="nav-logo">shiva-00 / portfolio</div>
   <div class="nav-links">
-    <a href="#projects">Projects</a>
+    <a href="#projects">Snowflake & SQL</a>
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
@@ -108,90 +113,101 @@
 
 <div style="max-width:900px; margin:0 auto;">
   <div class="hero">
-    <div class="hero-eyebrow">📍 Bangalore, India · Open to work</div>
+    <div class="hero-eyebrow">📍 Bangalore, India · Open to Data Analyst / SQL Roles</div>
     <h1>Poojari<br><em>Shiva</em></h1>
-    <p class="hero-sub">Data Analyst with 3+ years of experience turning raw operational data into clear, actionable insights. Specialised in Power BI, Python, SQL and Advanced Excel.</p>
+    <p class="hero-sub">SQL & Snowflake Data Analyst focused on cloud data warehousing, Medallion Architecture, and Star Schema modeling. Experienced in transforming 100K+ raw records into clean analytical models using advanced SQL, CTEs, and window functions—backed by 3+ years in operational data reporting.</p>
     <div class="hero-tags">
-      <span class="tag">Power BI</span>
+      <span class="tag">Snowflake</span>
+      <span class="tag">Advanced SQL</span>
+      <span class="tag">Star Schema</span>
+      <span class="tag">Medallion Architecture</span>
+      <span class="tag">CTEs · Window Functions · QUALIFY</span>
+      <span class="tag">Git Integration</span>
       <span class="tag">Python · Pandas</span>
-      <span class="tag">SQL · MySQL</span>
-      <span class="tag">Advanced Excel</span>
-      <span class="tag">DAX</span>
-      <span class="tag">Power Query</span>
     </div>
     <div class="hero-cta">
-      <a href="#projects" class="btn-primary">View Projects →</a>
-      <a href="https://github.com/shiva-00" target="_blank" class="btn-outline">GitHub ↗</a>
+      <a href="#projects" class="btn-primary">View Snowflake Project →</a>
+      <a href="https://github.com/shiva-00/olist-snowflake-data-warehouse" target="_blank" class="btn-outline">GitHub Repo ↗</a>
       <a href="mailto:shivakumar1b2d@gmail.com" class="btn-outline">Email me</a>
     </div>
   </div>
 </div>
 
 <div class="stats">
-  <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Years Experience</span></div>
-  <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">Projects Completed</span></div>
-  <div class="stat-item"><span class="stat-num">9</span><span class="stat-label">Table SQL Schema Analysed</span></div>
-  <div class="stat-item"><span class="stat-num">1,862</span><span class="stat-label">Products Analysed (Power BI)</span></div>
+  <div class="stat-item"><span class="stat-num">100K+</span><span class="stat-label">Orders Modelled (Snowflake)</span></div>
+  <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Table Star Schema</span></div>
+  <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Advanced SQL Insights</span></div>
+  <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Years Data Experience</span></div>
 </div>
 
 <section id="projects">
-  <div class="section-label">// work</div>
+  <div class="section-label">// featured data warehouse</div>
   <div class="section-title">Projects</div>
   <div class="projects-grid">
 
-    <!-- POWER BI -->
+    <!-- SNOWFLAKE (PRIMARY FOCUS) -->
     <div class="project-card featured">
       <div class="card-header">
         <div class="card-header-left">
-          <div class="card-num">01 · Jan 2026 – Feb 2026</div>
-          <div class="card-title">Sales Performance Dashboard</div>
-          <span class="tool-badge badge-pbi">Power BI</span>
+          <div class="card-num">01 · Snowflake · Medallion Architecture · Star Schema</div>
+          <div class="card-title">Olist E-Commerce Data Warehouse & Analytics</div>
+          <span class="tool-badge badge-snowflake">Snowflake · Advanced SQL · Git</span>
         </div>
-        <span class="featured-tag">⭐ Featured</span>
+        <span class="featured-tag">⭐ Primary Project</span>
       </div>
       <div class="card-body">
-        <p class="card-desc">End-to-end interactive Power BI dashboard built from raw CSV sales data. Two-page report covering sales analysis and product-level profitability. Built a star-schema data model, performed transformation in Power Query, and authored DAX measures for dynamic KPI tracking.</p>
+        <p class="card-desc">Built an end-to-end ELT data warehouse in <strong>Snowflake</strong> using the <strong>Medallion Architecture</strong> (Bronze <code>RAW</code> → Silver <code>STAGING</code> → Gold <code>ANALYTICS</code>) on 100,000+ real Brazilian e-commerce orders across 9 source tables. Cleaned, deduplicated, and translated Portuguese category names in staging before modeling a <strong>5-table Star Schema</strong> (<code>FACT_ORDER_ITEMS</code>, <code>FACT_ORDER_PAYMENTS</code>, <code>DIM_CUSTOMERS</code>, <code>DIM_SELLERS</code>, <code>DIM_PRODUCTS</code>). Version-controlled and pushed directly to GitHub via Snowflake's native Git integration.</p>
         <div class="card-kpis">
-          <span class="kpi-pill">Total Sales <strong>₹2.3M</strong></span>
-          <span class="kpi-pill">Total Profit <strong>₹286.4K</strong></span>
-          <span class="kpi-pill">Products <strong>1,862</strong></span>
-          <span class="kpi-pill">Avg Order Value <strong>₹229.86</strong></span>
+          <span class="kpi-pill">Orders <strong>100K+</strong></span>
+          <span class="kpi-pill">Source Tables <strong>9</strong></span>
+          <span class="kpi-pill">Star Schema <strong>5 Tables</strong></span>
+          <span class="kpi-pill">SP Revenue <strong>~$5.77M</strong></span>
+          <span class="kpi-pill">SQL Scripts <strong>6 Layered Files</strong></span>
         </div>
+
+        <div class="sql-showcase">
+          <div class="sql-showcase-title">// 7 Business Insight Queries & SQL Patterns</div>
+          <ul class="sql-list">
+            <li><strong>Category Revenue vs. Late Delivery:</strong> <code>LEFT JOIN</code>, <code>COALESCE</code>, <code>ZEROIFNULL</code>, <code>DATEDIFF</code></li>
+            <li><strong>Payment & Installment Trends by State:</strong> <code>COUNT(DISTINCT)</code>, conditional <code>AVG(CASE WHEN)</code></li>
+            <li><strong>Seller Logistics & Fulfillment SLAs:</strong> <code>HAVING</code>, carrier handoff vs. total transit timing</li>
+            <li><strong>Monthly Growth & Seasonality:</strong> CTE chaining, <code>DATE_TRUNC</code>, <code>LAG()</code>, running <code>SUM() OVER()</code></li>
+            <li><strong>Top 3 Categories per State (≥$100K):</strong> <code>DENSE_RANK() OVER (PARTITION BY)</code>, <code>QUALIFY</code>, share %</li>
+            <li><strong>Customer Retention & RFM Tiers:</strong> Multi-CTE, <code>MEDIAN() OVER()</code>, <code>CASE WHEN</code> segmentation</li>
+            <li><strong>Billing vs. Payment Reconciliation:</strong> Isolated Fact CTEs preventing Fact-to-Fact join fan-out</li>
+          </ul>
+        </div>
+
         <div class="card-insights">
-          <p>📌 <strong>Key Insight:</strong> Technology leads category sales at ₹0.84M, with West region contributing highest revenue at ₹0.73M.</p>
-          <p>📌 <strong>Top Product:</strong> Canon imageCLASS 2200 generated ₹62K — highest among 1,862 products.</p>
-          <p>📌 <strong>Consumer segment</strong> drives 50.56% of total sales.</p>
+          <p>📌 <strong>Category Risk:</strong> <code>health_beauty</code> leads revenue (~$1.23M across 8,647 orders) while carrying the highest late-delivery rate among the top 10 categories (<strong>9.05%</strong>).</p>
+          <p>📌 <strong>Geographic Concentration:</strong> São Paulo (<code>SP</code>) drives <strong>~$5.77M</strong> across <strong>40,500 delivered orders</strong> — nearly 3× the next largest state (<code>RJ</code> at ~$2.06M).</p>
+          <p>📌 <strong>Fulfillment & Payments:</strong> Remote hubs like <code>MA</code> average <strong>~5.0 days</strong> carrier handoff and <strong>~17.7 days</strong> transit (vs. ~3.3 days across 1,769 sellers in <code>SP</code>). Credit cards drive <strong>63%–79%</strong> of payment records, averaging <strong>3.2–4.7 installments</strong>.</p>
         </div>
-        <p style="font-size:13px; color:var(--ink-3); font-family:'JetBrains Mono',monospace;">Tools: Power BI · Power Query · DAX · Data Modeling</p>
+        <p style="font-size:13px; color:var(--ink-3); font-family:'JetBrains Mono',monospace;">Pipeline: 01_setup.sql → 02_data_ingestion.sql → 03_data_profiling.sql → 04_staging_transformations.sql → 05_analytics_star_schema.sql → 06_business_insights.sql</p>
       </div>
       <div class="card-footer">
-        <a href="https://github.com/shiva-00/Sales-Performance-Powerbi" target="_blank" class="card-link">↗ GitHub Repo</a>
-        <span style="color:var(--border); font-size:13px;">·</span>
-        <a href="https://github.com/shiva-00/Sales-Performance-Powerbi/raw/main/Sales_Performance.pbix" class="card-link">⬇ Download .pbix</a>
+        <a href="https://github.com/shiva-00/olist-snowflake-data-warehouse" target="_blank" class="card-link">↗ View Full SQL & Star Schema on GitHub</a>
       </div>
     </div>
 
-    <!-- PYTHON -->
+    <!-- PYTHON (SECONDARY) -->
     <div class="project-card">
       <div class="card-header">
         <div class="card-header-left">
-          <div class="card-num">02 · May 2025 – Jun 2025</div>
+          <div class="card-num">02 · Supporting Project · May 2025 – Jun 2025</div>
           <div class="card-title">Employee Attrition Analysis</div>
           <span class="tool-badge badge-py">Python · Pandas</span>
         </div>
       </div>
       <div class="card-body">
-        <p class="card-desc">End-to-end attrition analysis on IBM HR Analytics dataset (1,470 employees). Performed data cleaning, EDA, segmentation and visualizations to identify why employees leave — and what HR can do about it.</p>
+        <p class="card-desc">End-to-end exploratory analysis on the IBM HR Analytics dataset (1,470 employees). Performed cleaning, segmentation, and visualization to identify primary turnover drivers.</p>
         <div class="card-kpis">
           <span class="kpi-pill">Dataset <strong>1,470 employees</strong></span>
           <span class="kpi-pill">Attrition Rate <strong>16.12%</strong></span>
           <span class="kpi-pill">Charts <strong>7</strong></span>
-          <span class="kpi-pill">Recommendations <strong>5</strong></span>
         </div>
         <div class="card-insights">
-          <p>📌 <strong>Sales Representatives</strong> had 39.8% attrition — nearly 2.5x the company average.</p>
-          <p>📌 <strong>Overtime workers</strong> had 3x higher attrition (30.5% vs 10.4%).</p>
-          <p>📌 Employees who left earned <strong>$2,046 less per month</strong> than those who stayed.</p>
+          <p>📌 <strong>Sales Representatives</strong> had 39.8% attrition; <strong>overtime workers</strong> left at 3× the rate (30.5% vs 10.4%).</p>
         </div>
         <p style="font-size:13px; color:var(--ink-3); font-family:'JetBrains Mono',monospace;">Tools: Python · Pandas · NumPy · Matplotlib · Seaborn</p>
       </div>
@@ -200,71 +216,36 @@
       </div>
     </div>
 
-    <!-- SQL -->
-    <div class="project-card">
-      <div class="card-header">
-        <div class="card-header-left">
-          <div class="card-num">03 · Oct 2024 – Dec 2024</div>
-          <div class="card-title">E-Commerce Sales Analysis</div>
-          <span class="tool-badge badge-sql">SQL · MySQL</span>
-        </div>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Analysed 99,437 real orders from the Olist Brazilian E-Commerce dataset using SQL across 9 relational tables. Wrote queries using JOINs, aggregations, window functions and date functions to uncover revenue trends, delivery performance and customer behaviour.</p>
-        <div class="card-kpis">
-          <span class="kpi-pill">Total Revenue <strong>$16M</strong></span>
-          <span class="kpi-pill">Total Orders <strong>99,437</strong></span>
-          <span class="kpi-pill">Tables <strong>9</strong></span>
-          <span class="kpi-pill">Avg Delivery <strong>12.5 days</strong></span>
-        </div>
-        <div class="card-insights">
-          <p>📌 <strong>São Paulo</strong> accounts for 42% of all orders — significant geographic concentration.</p>
-          <p>📌 <strong>Credit card users</strong> drove 78% of total revenue.</p>
-          <p>📌 November 2017 <strong>Black Friday spike</strong> pushed orders up 66% month-over-month.</p>
-        </div>
-        <p style="font-size:13px; color:var(--ink-3); font-family:'JetBrains Mono',monospace;">Tools: MySQL · JOINs · Aggregations · Window Functions · DATE functions</p>
-      </div>
-      <div class="card-footer">
-        <a href="https://github.com/shiva-00/ecommerce-sql-analysis" target="_blank" class="card-link">↗ GitHub Repo</a>
-      </div>
-    </div>
-
   </div>
 </section>
 
 <section id="skills" style="background: white; max-width:100%; padding: 6rem 3rem;">
   <div style="max-width:900px; margin:0 auto;">
-    <div class="section-label">// tools</div>
+    <div class="section-label">// technical stack</div>
     <div class="section-title">Skills</div>
     <div class="skills-grid">
-      <div class="skill-card"><div class="skill-icon">📊</div><div class="skill-name">Power BI</div><div class="skill-level">DAX · Power Query · Data Modeling</div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">Advanced SQL</div><div class="skill-level">CTEs · Window Functions · QUALIFY · Reconciliation</div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">❄️</div><div class="skill-name">Snowflake</div><div class="skill-level">Medallion Architecture · Star Schema · Git Sync</div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
       <div class="skill-card"><div class="skill-icon">🐍</div><div class="skill-name">Python</div><div class="skill-level">Pandas · NumPy · EDA · Visualization</div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
-      <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">SQL</div><div class="skill-level">MySQL · JOINs · Window Functions</div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
-      <div class="skill-card"><div class="skill-icon">📗</div><div class="skill-name">Advanced Excel</div><div class="skill-level">Pivot Tables · VLOOKUP · MIS Automation</div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-      <div class="skill-card"><div class="skill-icon">📈</div><div class="skill-name">Data Visualization</div><div class="skill-level">Dashboards · Storytelling · KPIs</div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
-      <div class="skill-card"><div class="skill-icon">🔧</div><div class="skill-name">Git · Jupyter</div><div class="skill-level">Version Control · Notebooks</div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🔧</div><div class="skill-name">Git · GitHub</div><div class="skill-level">Version Control · CI-Ready SQL Workflows</div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">📊</div><div class="skill-name">Power BI</div><div class="skill-level">DAX · Power Query · Data Modeling</div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">📗</div><div class="skill-name">Advanced Excel</div><div class="skill-level">Pivot Tables · VLOOKUP · MIS Reporting</div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
     </div>
   </div>
 </section>
 
 <section id="experience">
-  <div class="section-label">// career</div>
-  <div class="section-title">Experience</div>
+  <div class="section-label">// background</div>
+  <div class="section-title">Work Experience</div>
   <div class="exp-item">
     <div class="exp-date">Aug 2023 –<br>Present</div>
     <div>
       <div class="exp-role">Senior Representative, Operations — Operations Analytics & Data Reporting</div>
       <div class="exp-company">Concentrix · Bangalore</div>
       <ul class="exp-points">
-        <li>Collected, validated, and reconciled daily operational data in Excel; tracked admin productivity and working hours against defined targets (183 tasks/day, 6.5 hrs) and monitored error trends</li>
-        <li>Consolidated weekly and monthly performance data and used Power Query to connect, clean, transform, and combine it for Power BI reporting</li>
-        <li>Built and maintained the Power BI data model and table relationships, and authored DAX measures for totals, averages, error rates, target achievement, admin counts, RAG counts, and week/month comparisons</li>
-        <li>Designed and maintained interactive Power BI dashboards visualizing productivity, performance, target achievement, RAG status, and error trends for weekly and monthly management reviews</li>
-        <li>Applied a red/yellow/green RAG performance classification system using formula-driven logic and maintained daily operational MIS reports</li>
-        <li>Reviewed completed weekly/monthly Power BI reports and shared files with the reporting manager for publishing and distribution, in line with organizational access controls</li>
-        <li>Compiled monthly, team-wise error reports to identify recurring issues, process gaps, and training requirements in coordination with QA</li>
-        <li>Used performance and error data to support PIP and Bottom Quartile (BQ) coaching interventions and targeted improvement sessions</li>
-        <li>Facilitated data-driven one-on-one performance reviews between admins and Team Leads to support targeted coaching and performance improvement</li>
+        <li>Validated and reconciled daily operational data against defined SLA targets (183 tasks/day, 6.5 hrs) and monitored error trends across teams</li>
+        <li>Consolidated weekly and monthly datasets using Power Query for transformation, data modeling, and automated KPI tracking</li>
+        <li>Maintained structured RAG performance classification logic and compiled monthly team-wise error reports to support QA and coaching reviews</li>
       </ul>
     </div>
   </div>
@@ -284,7 +265,7 @@
   <div class="contact-box">
     <div>
       <h2>Let's work together</h2>
-      <p>Open to Data Analyst roles · Bangalore & Remote</p>
+      <p>Open to SQL / Snowflake Data Analyst roles · Bangalore & Remote</p>
     </div>
     <div class="contact-links">
       <a href="mailto:shivakumar1b2d@gmail.com" class="contact-link">✉ shivakumar1b2d@gmail.com</a>
@@ -294,6 +275,6 @@
   </div>
 </section>
 
-<footer>built by poojari shiva · data analyst · 2026</footer>
+<footer>built by poojari shiva · sql & snowflake data analyst · 2026</footer>
 </body>
 </html>
